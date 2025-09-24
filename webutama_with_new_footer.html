@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waroeng Pakchoi - UMKM Kampus</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #f39c12;
+            --secondary-color: #e67e22;
+            --dark-color: #2c3e50;
+        }
+
+        /* Custom Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .animate-slide-in {
+            animation: slideIn 0.6s ease-out;
+        }
+
+        /* Custom Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 80px 0;
+        }
+
+        .menu-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .best-seller-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #dc3545;
+            color: white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .order-summary {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .comment-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #007bff, #28a745);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Custom styles for QRIS image */
+        #qrisImage {
+            max-width: 100%;
+            height: auto;
+            display: none; /* Hidden by default */
+            margin-top: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 1. Navbar Component - Bootstrap Navigation untuk menu utama -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-shop"></i> Waroeng Pakchoi
+            </a>
+            <!-- 2. Button Toggle Navbar - Tombol Bootstrap untuk membuka/menutup menu navbar saat tampilan mobile (layar kecil) -->
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <!-- 3. Collapse Component - Bootstrap collapse untuk responsive navbar -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#menu">Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#order">Pesanan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#reviews">Ulasan</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+<!-- 4. Carousel Component - Bootstrap slider untuk halaman utama -->
+<section id="home" style="margin-top: 56px;">
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+        <!-- Indicator -->
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+        </div>
+
+        <!-- Slides -->
+        <div class="carousel-inner">
+
+            <!-- Slide 1 -->
+            <div class="carousel-item active">
+                <div class="hero-section d-flex align-items-center position-relative" style="height: 100vh;">
+                    <img src="slide2.jpg" class="position-absolute w-100 h-100 object-fit-cover" style="z-index: 0; opacity: 0.3;" alt="Slide 1">
+                    <div class="container text-center animate-fade-up text-white position-relative" style="z-index: 1;">
+                        <h1 class="display-4 fw-bold mb-4">Selamat Datang di Waroeng Pakchoi</h1>
+                        <p class="lead mb-4">UMKM Terbaik di Kampus dengan Cita Rasa Autentik</p>
+                        <a href="#menu" class="btn btn-light btn-lg">Lihat Menu</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="carousel-item">
+                <div class="hero-section d-flex align-items-center position-relative" style="height: 100vh;">
+                    <img src="slide1.jpg" class="position-absolute w-100 h-100 object-fit-cover" style="z-index: 0; opacity: 0.3;" alt="Slide 2">
+                    <div class="container text-center animate-fade-up text-white position-relative" style="z-index: 1;">
+                        <h1 class="display-4 fw-bold mb-4">Menu Halal & Berkualitas</h1>
+                        <p class="lead mb-4">Makanan dan Minuman Segar Setiap Hari</p>
+                        <a href="#menu" class="btn btn-light btn-lg">Pesan Sekarang</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="carousel-item">
+                <div class="hero-section d-flex align-items-center position-relative" style="height: 100vh;">
+                    <img src="slide3.jpg" class="position-absolute w-100 h-100 object-fit-cover" style="z-index: 0; opacity: 0.3;" alt="Slide 3">
+                    <div class="container text-center animate-fade-up text-white position-relative" style="z-index: 1;">
+                        <h1 class="display-4 fw-bold mb-4">Harga Mahasiswa Friendly</h1>
+                        <p class="lead mb-4">Mulai dari 4.000 rupiah saja!</p>
+                        <a href="#order" class="btn btn-light btn-lg">Lihat Pesanan</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Controls -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+</section>
+
+
+   <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dokumentasi UMKM - Media Upload</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        .animate-slide-in {
+            animation: slideIn 0.6s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .media-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .media-item {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .media-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .upload-area {
+            border: 2px dashed #dee2e6;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .upload-area:hover {
+            border-color: #0d6efd;
+            background: #e7f3ff;
+        }
+        
+        .upload-area.dragover {
+            border-color: #0d6efd;
+            background: #e7f3ff;
+            transform: scale(1.02);
+        }
+        
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .delete-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(220, 53, 69, 0.8);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .media-container:hover .delete-btn {
+            opacity: 1;
+        }
+        
+        .media-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+            padding: 20px 15px 10px;
+            font-size: 14px;
+        }
+        
+        .modal-content {
+            border: none;
+            border-radius: 8px;
+        }
+        
+        .modal-media {
+            width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+        }
+        
+        .tab-content {
+            min-height: 400px;
+        }
+        
+        .upload-progress {
+            display: none;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    
+          
+<!-- Media Documentation Section -->
+<section class="py-5 bg-warning-subtle text-dark" id="dokumentasi">
+  <div class="container">
+    <div class="row text-center mb-5">
+      <div class="col-lg-10 mx-auto">
+        <h2 class="display-4 fw-bold">Dokumentasi UMKM</h2>
+        <p class="lead fst-italic">
+          <i class="bi bi-chat-square-quote-fill me-2 text-primary"></i>
+          "Pas saya wawancara langsung ke dapur Waroeng Pakchoi, vibes-nya tuh beda! Seru, rame, tapi tetap hangat.
+          Ini bukan cuma tempat makan, tapi tempat mahasiswa cari semangat!"
+          <br><span class="fw-semibold text-secondary">– Mahasiswa Observasi Lapangan</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      <!-- Foto Dokumentasi -->
+      <div class="col-md-6 col-lg-5">
+        <div class="card border-0 shadow-lg h-100">
+          <div class="position-relative">
+            <img src="foto.jpg" class="card-img-top rounded-top" alt="Foto Dokumentasi UMKM">
+            <span class="badge bg-danger position-absolute top-0 start-0 m-2">LIVE SHOT</span>
+          </div>
+          <div class="card-body">
+            <p class="card-text text-center fw-medium">
+              Suasana dokumentasi saya ke  Waroeng Pakchoi saat jam makan siang — ramai, cepat, dan tetap ramah.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Video Wawancara -->
+      <div class="col-md-6 col-lg-5">
+        <div class="card border-0 shadow-lg h-100">
+          <div class="ratio ratio-16x9">
+            <video class="rounded-top" controls poster="assets/img/preview-video.jpg">
+              <source src="vid.mp4" type="video/mp4">
+              Browser Anda tidak mendukung pemutaran video.
+            </video>
+          </div>
+          <div class="card-body">
+            <p class="card-text text-center fw-medium">
+              Cuplikan wawancara mahasiswa dengan pemilik Waroeng Pakchoi — perjuangan membangun UMKM dari nol!
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Modal for Media Preview -->
+    <div class="modal fade" id="mediaModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mediaModalTitle">Preview Media</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div id="mediaPreview"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+
+    <!-- Best Seller Menu Section -->
+    <section id="menu" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">Menu Best Seller</h2>
+                <p class="lead text-muted">5 Menu Terlaris di Waroeng Pakchoi</p>
+            </div>
+            <div class="row g-4">
+                <!-- 5. Card Component - Bootstrap card untuk menampilkan menu best seller -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card menu-card h-100 position-relative">
+                        <div class="best-seller-badge">#1</div>
+                        <img src="top1.jpg" class="card-img-top" alt="Nasi Ayam Bakar">
+                        <div class="card-body">
+                            <h5 class="card-title">Nasi Ayam Bakar</h5>
+                            <p class="card-text">Nasi putih dengan ayam bakar bumbu kecap, lalapan segar</p>
+                            <p class="text-muted"><strong>Jenis:</strong> Makanan</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 text-primary mb-0">Rp 13.000</span>
+                                <!-- 6. Button Component - Bootstrap tombol untuk menambah ke pesanan -->
+                                <button class="btn btn-primary btn-sm" onclick="addToOrder('Nasi Ayam Bakar', 'Makanan', 13000)">
+                                    <i class="bi bi-plus-circle"></i> Pesan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="card menu-card h-100 position-relative">
+                        <div class="best-seller-badge">#2</div>
+                        <img src="top2.jpg" class="card-img-top" alt="Mie Ayam Komplit">
+                        <div class="card-body">
+                            <h5 class="card-title">Mie Ayam Komplit</h5>
+                            <p class="card-text">Mie ayam dengan topping lengkap, pangsit, dan bakso</p>
+                            <p class="text-muted"><strong>Jenis:</strong> Makanan</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 text-primary mb-0">Rp 13.000</span>
+                                <button class="btn btn-primary btn-sm" onclick="addToOrder('Mie Ayam Komplit', 'Makanan', 13000)">
+                                    <i class="bi bi-plus-circle"></i> Pesan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="card menu-card h-100 position-relative">
+                        <div class="best-seller-badge">#3</div>
+                        <img src="top3.jpg" class="card-img-top" alt="Lemon Tea">
+                        <div class="card-body">
+                            <h5 class="card-title">Lemon Tea</h5>
+                            <p class="card-text">Teh segar dengan perasan lemon asli, dingin atau panas</p>
+                            <p class="text-muted"><strong>Jenis:</strong> Minuman</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 text-primary mb-0">Rp 5.000</span>
+                                <button class="btn btn-primary btn-sm" onclick="addToOrder('Lemon Tea', 'Minuman', 5000)">
+                                    <i class="bi bi-plus-circle"></i> Pesan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="card menu-card h-100 position-relative">
+                        <div class="best-seller-badge">#4</div>
+                        <img src="top4.jpg" class="card-img-top" alt="Bakso Goreng">
+                        <div class="card-body">
+                            <h5 class="card-title">Bakso Goreng</h5>
+                            <p class="card-text">Bakso goreng crispy dengan saus sambal pedas</p>
+                            <p class="text-muted"><strong>Jenis:</strong> Snack</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 text-primary mb-0">Rp 5.000</span>
+                                <button class="btn btn-primary btn-sm" onclick="addToOrder('Bakso Goreng', 'Snack', 5000)">
+                                    <i class="bi bi-plus-circle"></i> Pesan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="card menu-card h-100 position-relative">
+                        <div class="best-seller-badge">#5</div>
+                        <img src="top5.jpg" class="card-img-top" alt="Cappucino">
+                        <div class="card-body">
+                            <h5 class="card-title">Cappucino</h5>
+                            <p class="card-text">Kopi cappucino premium dengan foam art yang cantik</p>
+                            <p class="text-muted"><strong>Jenis:</strong> Minuman</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 text-primary mb-0">Rp 5.000</span>
+                                <button class="btn btn-primary btn-sm" onclick="addToOrder('Cappucino', 'Minuman', 5000)">
+                                    <i class="bi bi-plus-circle"></i> Pesan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Full Menu Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">Menu Lengkap</h2>
+            </div>
+            
+            <!-- 7. Nav Tabs Component - Bootstrap tabs untuk kategori menu -->
+            <ul class="nav nav-tabs justify-content-center mb-4" id="menuTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="makanan-tab" data-bs-toggle="tab" data-bs-target="#makanan" type="button">
+                        <i class="bi bi-bowl-hot-fill"></i> Makanan
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="minuman-tab" data-bs-toggle="tab" data-bs-target="#minuman" type="button">
+                        <i class="bi bi-cup-hot-fill"></i> Minuman
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="snack-tab" data-bs-toggle="tab" data-bs-target="#snack" type="button">
+                        <i class="bi bi-cookie"></i> Snack
+                    </button>
+                </li>
+            </ul>
+
+            <!-- 8. Tab Content Component - Bootstrap tab content untuk menampilkan menu per kategori -->
+          <div class="tab-content" id="menuTabsContent">
+                <div class="tab-pane fade show active" id="makanan" role="tabpanel">
+                    <div class="row g-3">
+                        <!-- Nasi Ayam Series -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Nasi Ayam Bakar</h6>
+                                    <p class="card-text text-muted">Rp 13.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Nasi Ayam Bakar', 'Makanan', 13000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Nasi Ayam Penyet</h6>
+                                    <p class="card-text text-muted">Rp 12.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Nasi Ayam Penyet', 'Makanan', 12000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Nasi Ayam Pecak</h6>
+                                    <p class="card-text text-muted">Rp 12.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Nasi Ayam Pecak', 'Makanan', 12000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Nasi Ayam Geprek</h6>
+                                    <p class="card-text text-muted">Rp 12.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Nasi Ayam Geprek', 'Makanan', 12000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Nasi Ayam Goreng</h6>
+                                    <p class="card-text text-muted">Rp 12.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Nasi Ayam Goreng', 'Makanan', 12000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Nasi Ayam Gulai</h6>
+                                    <p class="card-text text-muted">Rp 12.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Nasi Ayam Gulai', 'Makanan', 12000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Nasi Ikan Sambal</h6>
+                                    <p class="card-text text-muted">Rp 12.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Nasi Ikan Sambal', 'Makanan', 12000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Nasi Ikan Gembung</h6>
+                                    <p class="card-text text-muted">Rp 12.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Nasi Ikan Gembung', 'Makanan', 12000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Nasi Rempelo</h6>
+                                    <p class="card-text text-muted">Rp 10.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Nasi Rempelo', 'Makanan', 10000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Nasi Telur</h6>
+                                    <p class="card-text text-muted">Rp 10.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Nasi Telur', 'Makanan', 10000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nasi Soto Series -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Nasi Soto Ayam</h6>
+                                    <p class="card-text text-muted">Rp 12.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Nasi Soto Ayam', 'Makanan', 12000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Nasi Sop Ayam</h6>
+                                    <p class="card-text text-muted">Rp 12.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Nasi Sop Ayam', 'Makanan', 12000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Nasi Soto Daging</h6>
+                                    <p class="card-text text-muted">Rp 12.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Nasi Soto Daging', 'Makanan', 12000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Nasi Sop Daging</h6>
+                                    <p class="card-text text-muted">Rp 12.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Nasi Sop Daging', 'Makanan', 12000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nasi Goreng Series -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Nasi Goreng Ayam</h6>
+                                    <p class="card-text text-muted">Rp 12.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Nasi Goreng Ayam', 'Makanan', 12000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Nasi Goreng Telur</h6>
+                                    <p class="card-text text-muted">Rp 10.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Nasi Goreng Telur', 'Makanan', 10000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Indomie Series -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Indomie Kuah</h6>
+                                    <p class="card-text text-muted">Rp 4.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Indomie Kuah', 'Makanan', 4000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Indomie Goreng</h6>
+                                    <p class="card-text text-muted">Rp 10.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Indomie Goreng', 'Makanan', 10000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mie Series -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Mie Ayam</h6>
+                                    <p class="card-text text-muted">Rp 8.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Mie Ayam', 'Makanan', 8000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Mie Ayam Telur</h6>
+                                    <p class="card-text text-muted">Rp 10.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Mie Ayam Telur', 'Makanan', 10000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Mie Ayam Bakso</h6>
+                                    <p class="card-text text-muted">Rp 10.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Mie Ayam Bakso', 'Makanan', 10000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Mie Ayam Komplit</h6>
+                                    <p class="card-text text-muted">Rp 13.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Mie Ayam Komplit', 'Makanan', 13000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Mie Tiaw</h6>
+                                    <p class="card-text text-muted">Rp 10.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Mie Tiaw', 'Makanan', 10000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Mie Hun</h6>
+                                    <p class="card-text text-muted">Rp 10.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Mie Hun', 'Makanan', 10000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bakso Series -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Bakso</h6>
+                                    <p class="card-text text-muted">Rp 8.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Bakso', 'Makanan', 8000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Mie Sop Bakso</h6>
+                                    <p class="card-text text-muted">Rp 10.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Mie Sop Bakso', 'Makanan', 10000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nasi Uduk Series -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Nasi Uduk</h6>
+                                    <p class="card-text text-muted">Rp 8.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Nasi Uduk', 'Makanan', 8000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Nasi Uduk Telur</h6>
+                                    <p class="card-text text-muted">Rp 10.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Nasi Uduk Telur', 'Makanan', 10000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Nasi Uduk Ayam</h6>
+                                    <p class="card-text text-muted">Rp 12.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Nasi Uduk Ayam', 'Makanan', 12000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nasi Kuning Series -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Nasi Kuning</h6>
+                                    <p class="card-text text-muted">Rp 8.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Nasi Kuning', 'Makanan', 8000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Nasi Kuning Telur</h6>
+                                    <p class="card-text text-muted">Rp 10.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Nasi Kuning Telur', 'Makanan', 10000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Nasi Kuning Ayam</h6>
+                                    <p class="card-text text-muted">Rp 12.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Nasi Kuning Ayam', 'Makanan', 12000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tambahan Items -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Tahu</h6>
+                                    <p class="card-text text-muted">Rp 2.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Tahu', 'Makanan', 2000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Tempe</h6>
+                                    <p class="card-text text-muted">Rp 2.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Tempe', 'Makanan', 2000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Perkedel</h6>
+                                    <p class="card-text text-muted">Rp 1.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Perkedel', 'Makanan', 1000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="minuman" role="tabpanel">
+                    <div class="row g-3">
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Nutrisari All Varian</h6>
+                                    <p class="card-text text-muted">Rp 5.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Nutrisari All Varian', 'Minuman', 5000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Chocolatos Matcha</h6>
+                                    <p class="card-text text-muted">Rp 5.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Chocolatos Matcha', 'Minuman', 5000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Choco Coklat</h6>
+                                    <p class="card-text text-muted">Rp 5.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Choco Coklat', 'Minuman', 5000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Milo</h6>
+                                    <p class="card-text text-muted">Rp 5.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Milo', 'Minuman', 5000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Drink Beng-Beng</h6>
+                                    <p class="card-text text-muted">Rp 5.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Drink Beng-Beng', 'Minuman', 5000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Susu Putih</h6>
+                                    <p class="card-text text-muted">Rp 5.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Susu Putih', 'Minuman', 5000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Susu Coklat</h6>
+                                    <p class="card-text text-muted">Rp 5.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Susu Coklat', 'Minuman', 5000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Pop Ice All Varian</h6>
+                                    <p class="card-text text-muted">Rp 5.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Pop Ice All Varian', 'Minuman', 5000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Kopi</h6>
+                                    <p class="card-text text-muted">Rp 5.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Kopi', 'Minuman', 5000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Good Day Capcin</h6>
+                                    <p class="card-text text-muted">Rp 5.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Good Day Capcin', 'Minuman', 5000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Teh Manis</h6>
+                                    <p class="card-text text-muted">Rp 5.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Teh Manis', 'Minuman', 5000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Teh Tarik</h6>
+                                    <p class="card-text text-muted">Rp 5.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Teh Tarik', 'Minuman', 5000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">+ Cincau</h6>
+                                    <p class="card-text text-muted">Rp 2.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('+ Cincau', 'Minuman', 2000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">+ Susu</h6>
+                                    <p class="card-text text-muted">Rp 3.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('+ Susu', 'Minuman', 3000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="snack" role="tabpanel">
+                    <div class="row g-3">
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Sosis</h6>
+                                    <p class="card-text text-muted">Rp 5.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Sosis', 'Snack', 5000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Otak-otak</h6>
+                                    <p class="card-text text-muted">Rp 5.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Otak-otak', 'Snack', 5000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Bakwan</h6>
+                                    <p class="card-text text-muted">Rp 5.000</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToOrder('Bakwan', 'Snack', 5000)">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Log Section -->
+    <section id="order" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">Log Pesanan</h2>
+                <p class="lead text-muted">Lacak pesanan Anda di sini</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-8">
+                    <!-- 9. List Group Component - Bootstrap list group untuk menampilkan daftar pesanan -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="bi bi-cart3"></i> Daftar Pesanan</h5>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-group list-group-flush" id="orderList">
+                                <li class="list-group-item text-muted text-center py-4">
+                                    Belum ada pesanan. Silakan pilih menu di atas.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="order-summary">
+                        <h5 class="mb-3"><i class="bi bi-receipt"></i> Ringkasan Pesanan</h5>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Total Item:</span>
+                            <span id="totalItems">0</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <strong>Total Harga:</strong>
+                            <strong class="text-primary" id="totalPrice">Rp 0</strong>
+                        </div>
+                        
+                        <!-- 10. Form Component - Bootstrap form untuk input nama pemesan -->
+                        <div class="mb-3">
+                            <label for="customerName" class="form-label">Atas Nama:</label>
+                            <input type="text" class="form-control" id="customerName" placeholder="Masukkan nama Anda">
+                        </div>
+
+                        <!-- Payment Method Selection -->
+                        <div class="mb-3">
+                            <label class="form-label">Metode Pembayaran:</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="paymentMethod" id="paymentCash" value="Tunai Langsung" checked>
+                                <label class="form-check-label" for="paymentCash">
+                                    Tunai Langsung
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="paymentMethod" id="paymentQris" value="QRIS">
+                                <label class="form-check-label" for="paymentQris">
+                                    QRIS
+                                </label>
+                            </div>
+                            <img src="qris1.png" alt="QRIS Code" id="qrisImage">
+                        </div>
+                        
+                        <!-- 11. Button Group Component - Bootstrap button group untuk aksi pesanan -->
+                        <div class="btn-group w-100" role="group">
+                            <button type="button" class="btn btn-success" onclick="processOrder()">
+                                <i class="bi bi-check-circle"></i> Proses
+                            </button>
+                            <button type="button" class="btn btn-danger" onclick="clearOrder()">
+                                <i class="bi bi-trash"></i> Hapus
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">Ulasan Pelanggan</h2>
+                <p class="lead text-muted">Apa kata mereka tentang Waroeng Pakchoi</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- 12. Alert Component - Bootstrap alert untuk menampilkan ulasan dalam bentuk highlight -->
+                <div class="col-lg-4">
+                    <div class="alert alert-primary d-flex" role="alert">
+                        <div class="comment-avatar me-3">A</div>
+                        <div>
+                            <h6 class="alert-heading mb-1">Ahmad Rizki</h6>
+                            <small class="text-muted">2 jam yang lalu</small>
+                            <p class="mb-0 mt-2">"Wah ini enak banget! Nasi ayam bakarnya juara, bumbunya meresap banget. Kantinnya mari ke sini guys!"</p>
+                            <div class="mt-2">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="alert alert-success d-flex" role="alert">
+                        <div class="comment-avatar me-3">S</div>
+                        <div>
+                            <h6 class="alert-heading mb-1">Sari Dewi</h6>
+                            <small class="text-muted">5 jam yang lalu</small>
+                            <p class="mb-0 mt-2">"Cappucino nya enak banget dan harganya ramah di kantong mahasiswa. Tempatnya nyaman buat ngerjain tugas juga!"</p>
+                            <div class="mt-2">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star text-warning"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="alert alert-info d-flex" role="alert">
+                        <div class="comment-avatar me-3">M</div>
+                        <div>
+                            <h6 class="alert-heading mb-1">Muhammad Fadli</h6>
+                            <small class="text-muted">1 hari yang lalu</small>
+                            <p class="mb-0 mt-2">"Best seller emang! Mie ayam komplitnya porsi besar dan rasanya mantap. Pelayanannya juga cepat. Recommended!"</p>
+                            <div class="mt-2">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+<!-- Location Map Section -->
+<section class="py-5" id="lokasi">
+  <div class="container text-center">
+    <h2 class="display-5 fw-bold mb-4">Lokasi Waroeng Pakchoi</h2>
+    <div class="ratio ratio-16x9 shadow-lg rounded">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d248.86122212046217!2d98.6662404118264!3d3.637715416511078!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3031320c7aabe7d9%3A0x14e3c50d29bc5445!2sUniversitas%20Potensi%20Utama!5e0!3m2!1sid!2sid!4v1749814901266!5m2!1sid!2sid"
+        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+    
+<!-- Footer Section -->
+<section id="contact" class="footer text-white" style="background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover; padding: 60px 0;">
+  <div class="container text-white">
+    <div class="row">
+      <div class="col-lg-4 mb-4">
+        <h5><i class="bi bi-shop me-2"></i>Waroeng Pakchoi</h5>
+        <p>Warung makanan dan minuman dengan cita rasa yang lezat dan harga yang terjangkau untuk semua kalangan.</p>
+        <div class="d-flex gap-3 fs-5">
+          <a href="#" class="text-white"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-white"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-white"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-4 mb-4">
+        <h5><i class="bi bi-geo-alt me-2"></i>Kontak Kami</h5>
+        <p><i class="bi bi-telephone me-2"></i>0812-6541-6101</p>
+        <p><i class="bi bi-telephone me-2"></i>0813-7811-9387</p>
+        <p><i class="bi bi-envelope me-2"></i>waroengpakchoi@gmail.com</p>
+      </div>
+      <div class="col-lg-4 mb-4">
+        <h5><i class="bi bi-clock me-2"></i>Jam Operasional</h5>
+        <p>Senin - Sabtu: 08:00 - 01:00</p>
+        <p>Delivery: 10:00 - 21:00</p>
+        <p><strong>Pembayaran:</strong> COD, Transfer, QRIS</p>
+      </div>
+    </div>
+    <hr class="border-light">
+    <div class="text-center">
+      <p class="mb-0">&copy; 2025 Waroeng Pakchoi. Semua hak dilindungi undang-undang.</p>
+    </div>
+  </div>
+</section>
+
+
+    <!-- 13. Modal Component - Bootstrap modal untuk konfirmasi pemesanan -->
+    <div class="modal fade" id="orderModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="orderModalTitle">
+                        <i class="bi bi-check-circle-fill text-success"></i> Pesanan Berhasil
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="orderModalBody">
+                    <p>Pesanan Anda telah berhasil diproses!</p>
+                    <p>Silakan menunggu konfirmasi dari penjual.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 14. Toast Component - Bootstrap toast untuk notifikasi saat menambah item -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="orderToast" class="toast" role="alert">
+            <div class="toast-header">
+                <i class="bi bi-cart-plus-fill text-success me-2"></i>
+                <strong class="me-auto">Item Ditambahkan</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body" id="toastMessage">
+                Item berhasil ditambahkan ke pesanan!
+            </div>
+        </div>
+    </div>
+
+    <!-- 15. Offcanvas Component - Bootstrap offcanvas untuk menu mobile -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Menu Cepat</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div class="d-grid gap-2 mb-4">
+                <button class="btn btn-outline-primary" onclick="scrollToSection('menu')">
+                    <i class="bi bi-bowl-hot"></i> Lihat Menu
+                </button>
+                <button class="btn btn-outline-success" onclick="scrollToSection('order')">
+                    <i class="bi bi-cart3"></i> Pesanan Saya
+                </button>
+                <button class="btn btn-outline-info" onclick="scrollToSection('reviews')">
+                    <i class="bi bi-star"></i> Ulasan
+                </button>
+            </div>
+            <hr>
+            <h6>Riwayat Pesanan</h6>
+            <div id="orderHistoryList" class="list-group">
+                <!-- Order history will be rendered here -->
+                <p class="text-muted text-center mt-3">Belum ada riwayat pesanan.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 16. Badge Component - Bootstrap badge untuk floating action button -->
+    <button class="btn btn-primary position-fixed bottom-0 start-0 m-3 rounded-circle" 
+            style="width: 60px; height: 60px; z-index: 1000;" 
+            data-bs-toggle="offcanvas" 
+            data-bs-target="#mobileMenu">
+        <i class="bi bi-list"></i>
+        <span class="badge bg-danger position-absolute top-0 start-100 translate-middle rounded-pill" 
+              id="orderBadge" style="display: none;">0</span>
+    </button>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Order management system
+        let orders = [];
+        let orderCount = 0;
+        let totalPrice = 0;
+        let orderHistory = []; // New array for order history
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Event listener for payment method change
+            document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const qrisImage = document.getElementById('qrisImage');
+                    if (this.value === 'QRIS') {
+                        qrisImage.style.display = 'block';
+                    } else {
+                        qrisImage.style.display = 'none';
+                    }
+                });
+            });
+            updateOrderDisplay(); // Initial display update
+            renderOrderHistory(); // Initial render of order history
+        });
+
+        // Function to add item to order
+        function addToOrder(name, type, price) {
+            const existingOrder = orders.find(order => order.name === name);
+            
+            if (existingOrder) {
+                existingOrder.quantity += 1;
+                existingOrder.subtotal = existingOrder.price * existingOrder.quantity;
+            } else {
+                orders.push({
+                    id: Date.now() + Math.random(), // Unique ID for each order item
+                    name: name,
+                    type: type,
+                    price: price,
+                    quantity: 1,
+                    subtotal: price
+                });
+            }
+            
+            updateOrderDisplay();
+            showToast(`${name} ditambahkan ke pesanan!`);
+        }
+
+        // Function to update order display
+        function updateOrderDisplay() {
+            const orderList = document.getElementById('orderList');
+            const totalItems = document.getElementById('totalItems');
+            const totalPriceElement = document.getElementById('totalPrice');
+            const orderBadge = document.getElementById('orderBadge');
+            
+            if (orders.length === 0) {
+                orderList.innerHTML = '<li class="list-group-item text-muted text-center py-4">Belum ada pesanan. Silakan pilih menu di atas.</li>';
+                totalItems.textContent = '0';
+                totalPriceElement.textContent = 'Rp 0';
+                orderBadge.style.display = 'none';
+                return;
+            }
+            
+            orderList.innerHTML = '';
+            orderCount = 0;
+            totalPrice = 0;
+            
+            orders.forEach((order, index) => {
+                orderCount += order.quantity;
+                totalPrice += order.subtotal;
+                
+                const listItem = document.createElement('li');
+                listItem.className = 'list-group-item d-flex justify-content-between align-items-center';
+                listItem.innerHTML = `
+                    <div>
+                        <h6 class="mb-1">${order.name}</h6>
+                        <small class="text-muted">${order.type} - Rp ${order.price.toLocaleString()}</small>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <button class="btn btn-sm btn-outline-secondary me-2" onclick="changeQuantity(${index}, -1)">-</button>
+                        <span class="badge bg-primary me-2">${order.quantity}</span>
+                        <button class="btn btn-sm btn-outline-secondary me-2" onclick="changeQuantity(${index}, 1)">+</button>
+                        <span class="fw-bold">Rp ${order.subtotal.toLocaleString()}</span>
+                    </div>
+                `;
+                orderList.appendChild(listItem);
+            });
+            
+            totalItems.textContent = orderCount;
+            totalPriceElement.textContent = `Rp ${totalPrice.toLocaleString()}`;
+            orderBadge.textContent = orderCount;
+            orderBadge.style.display = orderCount > 0 ? 'block' : 'none';
+        }
+
+        // Function to change quantity
+        function changeQuantity(index, change) {
+            orders[index].quantity += change;
+            
+            if (orders[index].quantity <= 0) {
+                orders.splice(index, 1);
+            } else {
+                orders[index].subtotal = orders[index].price * orders[index].quantity;
+            }
+            
+            updateOrderDisplay();
+        }
+
+        // Function to clear all orders
+        function clearOrder() {
+            orders = [];
+            updateOrderDisplay();
+            showToast('Pesanan telah dihapus!');
+        }
+
+        // Function to process order
+        function processOrder() {
+            const customerName = document.getElementById('customerName').value;
+            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+            
+            if (!customerName.trim()) {
+                alert('Silakan masukkan nama pemesan!');
+                return;
+            }
+            
+            if (orders.length === 0) {
+                alert('Belum ada pesanan!');
+                return;
+            }
+
+            const orderId = Date.now();
+            const newOrder = {
+                id: orderId,
+                customerName: customerName,
+                items: JSON.parse(JSON.stringify(orders)), // Deep copy of current orders
+                totalPrice: totalPrice,
+                paymentMethod: paymentMethod,
+                timestamp: new Date().toLocaleString(),
+                status: 'Pending' // Initial status
+            };
+            orderHistory.unshift(newOrder); // Add to the beginning of history
+
+            // Update modal content based on payment method
+            const orderModalTitle = document.getElementById('orderModalTitle');
+            const orderModalBody = document.getElementById('orderModalBody');
+            orderModalTitle.innerHTML = `<i class="bi bi-check-circle-fill text-success"></i> Pesanan Berhasil`;
+            orderModalBody.innerHTML = `
+                <p>Pesanan Anda telah berhasil diproses!</p>
+                <p><strong>Nama:</strong> ${customerName}</p>
+                <p><strong>Total:</strong> Rp ${totalPrice.toLocaleString()}</p>
+                <p><strong>Metode Pembayaran:</strong> ${paymentMethod}</p>
+            `;
+
+            if (paymentMethod === 'QRIS') {
+                orderModalBody.innerHTML += `
+                    <p class="mt-3">Silakan scan QRIS di bawah ini untuk menyelesaikan pembayaran:</p>
+                    <img src="https://via.placeholder.com/250x250?text=SCAN+QRIS+HERE" alt="QRIS Code" class="img-fluid d-block mx-auto">
+                `;
+            } else {
+                orderModalBody.innerHTML += `<p>Silakan menunggu konfirmasi dari penjual.</p>`;
+            }
+            
+            // Show success modal
+            const modal = new bootstrap.Modal(document.getElementById('orderModal'));
+            modal.show();
+            
+            // Clear current order and update history display
+            setTimeout(() => {
+                clearOrder();
+                document.getElementById('customerName').value = '';
+                document.getElementById('paymentCash').checked = true; // Reset payment method
+                document.getElementById('qrisImage').style.display = 'none'; // Hide QRIS image
+                renderOrderHistory(); // Re-render order history
+            }, 500); // Short delay for modal to show before clearing
+        }
+
+        // Function to show toast notification
+        function showToast(message) {
+            const toast = document.getElementById('orderToast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            
+            const bsToast = new bootstrap.Toast(toast);
+            bsToast.show();
+        }
+
+        // Function to scroll to section
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            section.scrollIntoView({ behavior: 'smooth' });
+            
+            // Close offcanvas
+            const offcanvas = bootstrap.Offcanvas.getInstance(document.getElementById('mobileMenu'));
+            if (offcanvas) {
+                offcanvas.hide();
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Initialize tooltips and popovers
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize all tooltips
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl)
+            });
+
+            // Add animation classes when elements come into view
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fade-up');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all cards
+            document.querySelectorAll('.card').forEach(card => {
+                observer.observe(card);
+            });
+        });
+
+        // New functions for Order History
+        function renderOrderHistory() {
+            const orderHistoryList = document.getElementById('orderHistoryList');
+            orderHistoryList.innerHTML = ''; // Clear previous history
+
+            if (orderHistory.length === 0) {
+                orderHistoryList.innerHTML = '<p class="text-muted text-center mt-3">Belum ada riwayat pesanan.</p>';
+                return;
+            }
+
+            orderHistory.forEach(historyItem => {
+                const historyCard = document.createElement('div');
+                historyCard.className = 'card mb-3';
+                historyCard.innerHTML = `
+                    <div class="card-body">
+                        <h6 class="card-title">Pesanan #${historyItem.id.toString().slice(-4)} - ${historyItem.customerName}</h6>
+                        <p class="card-text mb-1"><small class="text-muted">${historyItem.timestamp}</small></p>
+                        <p class="card-text mb-1"><strong>Total:</strong> Rp ${historyItem.totalPrice.toLocaleString()}</p>
+                        <p class="card-text mb-2"><strong>Metode:</strong> ${historyItem.paymentMethod}</p>
+                        <p class="card-text mb-2"><strong>Status:</strong> <span class="badge bg-${historyItem.status === 'Accepted' ? 'success' : historyItem.status === 'Rejected' ? 'danger' : 'warning'}">${historyItem.status}</span></p>
+                        <ul class="list-group list-group-flush mb-2">
+                            ${historyItem.items.map(item => `<li class="list-group-item py-1 px-0">${item.name} x ${item.quantity} (Rp ${item.subtotal.toLocaleString()})</li>`).join('')}
+                        </ul>
+                        <div class="d-flex justify-content-end gap-2">
+                            <button class="btn btn-success btn-sm" onclick="acceptOrder(${historyItem.id})" ${historyItem.status !== 'Pending' ? 'disabled' : ''}>Terima</button>
+                            <button class="btn btn-danger btn-sm" onclick="rejectOrder(${historyItem.id})" ${historyItem.status !== 'Pending' ? 'disabled' : ''}>Tolak</button>
+                            <button class="btn btn-outline-danger btn-sm" onclick="deleteOrderHistoryItem(${historyItem.id})">Hapus</button>
+                        </div>
+                    </div>
+                `;
+                orderHistoryList.appendChild(historyCard);
+            });
+        }
+
+        function acceptOrder(orderId) {
+            const orderIndex = orderHistory.findIndex(item => item.id === orderId);
+            if (orderIndex > -1) {
+                orderHistory[orderIndex].status = 'Accepted';
+                alert('Pesanan Anda diterima, mohon tunggu.');
+                renderOrderHistory(); // Update display
+            }
+        }
+
+        function rejectOrder(orderId) {
+            const orderIndex = orderHistory.findIndex(item => item.id === orderId);
+            if (orderIndex > -1) {
+                orderHistory[orderIndex].status = 'Rejected';
+                alert('Pesanan Anda ditolak, kemungkinan menu sudah habis/tidak ada.');
+                renderOrderHistory(); // Update display
+            }
+        }
+
+        // Function to delete an item from order history
+        function deleteOrderHistoryItem(orderId) {
+            if (confirm('Apakah Anda yakin ingin menghapus pesanan ini dari riwayat?')) {
+                orderHistory = orderHistory.filter(item => item.id !== orderId);
+                renderOrderHistory(); // Re-render the history to reflect the deletion
+                showToast('Pesanan berhasil dihapus dari riwayat!');
+            }
+        }
+    </script>
+</body>
+</html>
